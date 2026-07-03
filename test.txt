@@ -1,0 +1,59 @@
+
+CREATE TABLE BAOCAO.HSTL_TH_CHITIEU_HQ
+(
+  ID_DV       INTEGER                           NOT NULL,
+  ID_CHITIEU  INTEGER                           NOT NULL,
+  ID_VB       NUMBER(19)                        DEFAULT 0                     NOT NULL,
+  HIENTHI1    NVARCHAR2(2000),
+  HIENTHI2    NVARCHAR2(2000),
+  HIENTHI3    NVARCHAR2(2000),
+  HIENTHI4    NVARCHAR2(2000),
+  ID_FILE     NUMBER(19),
+  DATE_TH     DATE,
+  ID_NV_TH    INTEGER,
+  JSON        NCLOB,
+  TEN_FILE    NVARCHAR2(1000),
+  NAM         INTEGER                           NOT NULL,
+  ID_AUTO     NUMBER(19) GENERATED ALWAYS AS IDENTITY ( START WITH 2862 MAXVALUE 9999999999999999999999999999 MINVALUE 1 CYCLE CACHE 20 ORDER NOKEEP NOSCALE) NOT NULL,
+  DUONG_DAN   NVARCHAR2(2000)
+)
+
+
+viết giúp tôi câu cript để xuất báo cáo như sau sử dụng oracle toad
+lấy theo từng dơn vị 
+0. ID_DV
+1. Quyết định ban hành danh mục hồ sơ công việc (ID_CHITIEU  =  1 )
++ các văn bản đã chọn: (HIENTHI1)
++ ngày tổng hợp (DATE_TH)
+2. Kết quả lập hồ sơ công việc điện tử (ID_CHITIEU  =  2)
++Tổng số VB đã lập HSCV (HIENTHI1)
++Tổng số VB phải lập HSCV(HIENTHI2)
++Tỉ lệ (HIENTHI3)
++Tổng số văn bản chưa lập HSCV (HIENTHI2)
++ngày tổng hợp(DATE_TH)
+3. Kết quả giao nộp hồ sơ đã kết thúc vào Lưu trữ cơ quan (ID_CHITIEU  =  3)
++Tổng số HS được lập và kết thúc: (HIENTHI1)
++Tổng số HS giao nộp(HIENTHI2)
++Tổng số HS chưa giao nộp (HIENTHI3)
++Tổng số HS lập sai bị Lưu trữ cơ quan trả lại (HIENTHI4)
++ngày tổng hợp(DATE_TH)
+4. Tỷ lệ văn bản ký số (ID_CHITIEU  =  4)
++Tổng số văn bản đi: (HIENTHI1)
++Tổng số văn bản ký số: (HIENTHI2)
++Tỉ lệ (HIENTHI3)
++ngày tổng hợp(DATE_TH)
+5.1 Văn bản phát hành chưa đáp ứng quy định về ký số (ID_CHITIEU  =  5)
++Tổng số: (HIENTHI1)
++ngày tổng hợp(DATE_TH)
+5.1 Văn bản phát hành chưa đáp ứng quy định về ký số (ID_CHITIEU  =  5)
++Tổng số: (HIENTHI1)
++ngày tổng hợp(DATE_TH)
+5.2 Văn bản ký giấy thực hiện số hóa ký số lên hệ thống muộn hơn quy định tại Khoản 1 Điều 18 Nghị định 30/2020 của Chính phủ (ID_CHITIEU  =  52)
++Tổng số: (HIENTHI1)
++ngày tổng hợp(DATE_TH)
+7. Tiêu chí đánh giá chấm điểm kết quả LHS công việc của đơn vị(ID_CHITIEU  =  7)
++ các văn bản đã chọn: (HIENTHI1)
++ ngày tổng hợp (DATE_TH)
+8. Kế hoạch, phương án chi tiết hoàn thành việc rà soát phân loại, chỉnh lý tài liệu tồn đọng (ID_CHITIEU  =  8)
++ các văn bản đã chọn: (HIENTHI1)
++ ngày tổng hợp (DATE_TH)

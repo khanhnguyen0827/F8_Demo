@@ -1,0 +1,17 @@
+{
+  "name": "express-user-crud-api",
+  "version": "1.0.0",
+  "description": "A clean Node.js/Express API with CRUD for User object",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

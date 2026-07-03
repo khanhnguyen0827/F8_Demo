@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #1e293b;
+  --evn-blue: #005AAB;
+  --evn-blue-dark: #004b8d;
+  --evn-light-bg: #f1f5f9;
+  --evn-accent: #3385cc;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-evn-blue: var(--evn-blue);
+  --color-evn-blue-dark: var(--evn-blue-dark);
+  --color-evn-light-bg: var(--evn-light-bg);
+  --color-evn-accent: var(--evn-accent);
+  
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f172a;
+    --foreground: #f8fafc;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom dOffice Styles */
+.sidebar-item-active {
+  background-color: var(--evn-blue);
+  color: white;
+}
+
+.card-shadow {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+}

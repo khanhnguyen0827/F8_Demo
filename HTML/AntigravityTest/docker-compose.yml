@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  oracle:
+    image: gvenzl/oracle-free:latest
+    container_name: evn-oracle-db
+    ports:
+      - "1521:1521"
+      - "1522:1522"
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:-Oracle_123}
+      APP_USER: ${DB_USERNAME:-EVN_DEV}
+      APP_USER_PASSWORD: ${DB_PASSWORD:-Oracle_123}
+    volumes:
+      - ./oracle/data:/opt/oracle/oradata
+      - ./oracle/scripts:/container-entrypoint-initdb.d
+    restart: always
+
+networks:
+  default:
+    name: evn-network

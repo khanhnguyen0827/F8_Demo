@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng dẫn xây dựng ứng dụng Todo List</title>
+    <!-- Thêm PrismJS Theme (Okaidia) để hiển thị code đẹp mắt -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            padding: 20px; 
+            max-width: 800px; 
+            margin: 0 auto; 
+            color: #333; 
+        }
+        h1, h2 { 
+            color: #2c3e50; 
+            margin-top: 30px;
+        }
+        p { 
+            margin-bottom: 15px; 
+            font-size: 1.05em;
+        }
+    </style>
+</head>
+<body>
+    <h1>Hướng dẫn xây dựng ứng dụng Todo List bằng HTML, CSS và JavaScript</h1>
+    <p>Trong bài viết này, chúng ta sẽ cùng nhau xây dựng một ứng dụng Todo List đơn giản với các chức năng cơ bản: thêm công việc, hiển thị danh sách công việc và xóa công việc. Ứng dụng này sẽ giúp bạn nắm vững cách kết hợp giữa giao diện HTML, phong cách CSS và xử lý sự kiện với JavaScript.</p>
+    
+    <h2>Bước 1: Xây dựng giao diện với HTML</h2>
+    <p>Đầu tiên, chúng ta cần tạo cấu trúc cơ bản cho ứng dụng bằng HTML. Cấu trúc này bao gồm một ô nhập liệu (input) để người dùng gõ tên công việc, một nút bấm (button) để thực hiện hành động thêm, và một danh sách rỗng (ul) để hiển thị các công việc được thêm vào sau này.</p>
+    <pre><code class="language-html">
+&lt;div class="todo-app"&gt;
+    &lt;h2&gt;Danh sách công việc của tôi&lt;/h2&gt;
+    &lt;div class="input-group"&gt;
+        &lt;input type="text" id="taskInput" placeholder="Nhập công việc mới..."&gt;
+        &lt;button onclick="addTask()"&gt;Thêm&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;ul id="taskList"&gt;&lt;/ul&gt;
+&lt;/div&gt;
+    </code></pre>
+    <p>Giải thích: Chúng ta bọc toàn bộ ứng dụng trong thẻ <code>div</code> mang class <code>todo-app</code>. Thẻ <code>input</code> được cấp ID là <code>taskInput</code> để dễ dàng lấy dữ liệu nhập vào từ JavaScript. Thẻ <code>button</code> có thuộc tính <code>onclick</code> sẽ gọi hàm <code>addTask()</code> khi người dùng click chuột. Danh sách các công việc sẽ được chèn động (dynamic) vào thẻ <code>ul</code> mang ID <code>taskList</code>.</p>
+
+    <h2>Bước 2: Tạo kiểu với CSS</h2>
+    <p>Tiếp theo, để ứng dụng trông đẹp mắt và trực quan hơn, chúng ta sẽ thêm một vài đoạn CSS cơ bản để định dạng khoảng cách, màu sắc, canh lề và tạo hiệu ứng cho các thành phần trong HTML vừa tạo ở trên.</p>
+    <pre><code class="language-css">
+.todo-app {
+    width: 350px;
+    margin: 50px auto;
+    font-family: Arial, sans-serif;
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.input-group {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+}
+
+button {
+    padding: 10px 15px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #218838;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    background: #f9f9f9;
+    padding: 12px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 4px;
+    border-left: 4px solid #007bff;
+}
+
+.delete-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 4px 8px;
+    font-size: 12px;
+}
+    </code></pre>
+    <p>Giải thích: Ta sử dụng Flexbox cho <code>.input-group</code> để ô input và nút "Thêm" nằm ngang liền kề trên cùng một hàng. Thuộc tính <code>flex: 1</code> giúp ô input chiếm phần lớn diện tích còn lại. Các mục danh sách việc làm (<code>li</code>) cũng áp dụng Flexbox để dễ dàng đẩy nút Xóa (<code>.delete-btn</code>) về sát góc bên phải màn hình thông qua thuộc tính <code>justify-content: space-between</code>.</p>
+
+    <h2>Bước 3: Thêm logic điều khiển bằng JavaScript</h2>
+    <p>Cuối cùng là trái tim của ứng dụng: chúng ta cần viết mã JavaScript để xử lý logic thêm công việc và thao tác xóa công việc khỏi danh sách. Mã JS sẽ lấy dữ liệu văn bản từ input, tạo ra một thẻ <code>li</code> tương ứng và đẩy vào danh sách UL.</p>
+    <pre><code class="language-javascript">
+function addTask() {
+    // Lấy thẻ input và giá trị văn bản đã nhập
+    const taskInput = document.getElementById('taskInput');
+    const taskText = taskInput.value.trim();
+
+    // Kiểm tra nếu người dùng chưa nhập gì
+    if (taskText === '') {
+        alert('Vui lòng nhập nội dung công việc!');
+        return;
+    }
+
+    const taskList = document.getElementById('taskList');
+    
+    // Tạo phần tử danh sách li
+    const li = document.createElement('li');
+
+    // Tạo phần tử span chứa nội dung công việc
+    const span = document.createElement('span');
+    span.textContent = taskText;
+
+    // Tạo nút xóa cho công việc
+    const deleteBtn = document.createElement('button');
+    deleteBtn.textContent = 'Trút bỏ';
+    deleteBtn.className = 'delete-btn';
+    
+    // Xử lý sự kiện click trên nút xóa
+    deleteBtn.onclick = function() {
+        taskList.removeChild(li);
+    };
+
+    // Ghép text và nút xóa vào thẻ li
+    li.appendChild(span);
+    li.appendChild(deleteBtn);
+    
+    // Hiển thị thẻ li lên giao diện
+    taskList.appendChild(li);
+
+    // Dọn dẹp nội dung ô input sau khi thêm xong
+    taskInput.value = '';
+}
+    </code></pre>
+    <p>Giải thích: Hàm <code>addTask()</code> lấy giá trị người dùng nhập từ <code>taskInput.value</code>. Nếu chuỗi bị trống, màn hình hiển thị cảnh báo (<code>alert</code>). Nếu hợp lệ, chương trình dùng <code>document.createElement</code> để khởi tạo phần tử <code>li</code>. Ta đặt văn bản công việc vào thẻ <code>span</code>, tạo một thẻ <code>button</code> riêng dùng làm nút Xóa. Hàm ẩn danh được gắn vào chức năng <code>onclick</code> của nút Xóa đảm nhiệm việc gọi lệnh <code>removeChild(li)</code> để vứt bỏ hoàn toàn dòng công việc đó khỏi danh sách. Cuối cùng, đặt lại chuỗi rỗng cho input để chuẩn bị cho lần nhập tiếp theo.</p>
+
+    <p>Chúc các bạn thành công trong việc xây dựng Todo List, đánh dấu bước chân ấn tượng đầu tiên trên con đường trở thành lập trình viên Web chuyên nghiệp!</p>
+
+    <!-- Import thư viện PrismJS để thực hiện tính năng Highlight Syntax -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+</body>
+</html>
